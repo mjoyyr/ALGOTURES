@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoTures | Algorithms & Data Structures</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #f472b6;
+            --accent-alt: #06d6a0;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --darker: #0a0f1c;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-dark: #334155;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            --shadow-small: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 16px;
+            --border-radius-small: 8px;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1e293b 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            display: none;
+        }
+        
+        header.active {
+            display: block;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--glass);
+            color: var(--primary);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .startup-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1e293b 100%);
+            z-index: 2000;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .startup-section.hidden {
+            transform: translateY(-100%);
+        }
+        
+        .startup-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .startup-logo {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .startup-title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff 30%, var(--primary) 70%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+        
+        .startup-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: var(--gray);
+        }
+        
+        .startup-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .startup-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+        
+        .content-section {
+            display: none;
+            margin-bottom: 5rem;
+            position: relative;
+            animation: fadeIn 0.5s;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .section-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stats {
+            display: none;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            margin-bottom: 5rem;
+            flex-wrap: wrap;
+        }
+        
+        .stats.active {
+            display: flex;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .algo-card, .pseudo-card, .member-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .algo-card::before, .pseudo-card::before, .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .algo-card:hover, .pseudo-card:hover, .member-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--glass-highlight);
+            box-shadow: var(--shadow);
+        }
+        
+        .algo-card:hover::before, .pseudo-card:hover::before, .member-card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .algo-card h3, .pseudo-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .algo-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .card-tag {
+            display: inline-block;
+            background: rgba(6, 214, 160, 0.2);
+            color: var(--accent-alt);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        .pseudocode-content {
+            background: rgba(26, 27, 38, 0.8);
+            border-radius: var(--border-radius-small);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e6e6e6;
+            white-space: pre-wrap;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .code-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .run-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent-alt), #06b6d4);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .run-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);
+        }
+        
+        .run-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .run-button.running {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+        }
+        
+        .run-button.success {
+            background: linear-gradient(135deg, var(--accent-alt), #059669);
+        }
+        
+        .run-button.error {
+            background: linear-gradient(135deg, var(--error), #dc2626);
+        }
+        
+        .hide-button {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-small);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hide-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        
+        .hide-button:hover::after {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hide-button:hover {
+            background: linear-gradient(135deg, #475569, #334155);
+            transform: translateY(-2px);
+        }
+        
+        .hide-button.show {
+            display: flex;
+        }
+        
+        .output-container {
+            margin-top: 1.5rem;
+            background: #0d1117;
+            border-radius: var(--border-radius-small);
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .output-container.show {
+            display: block;
+            max-height: 500px;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                max-height: 500px;
+                transform: translateY(0);
+            }
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.7);
+        }
+        
+        .output-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-alt);
+            font-weight: 600;
+        }
+        
+        .output-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .status-indicator.success {
+            background-color: var(--accent-alt);
+            box-shadow: 0 0 10px rgba(6, 214, 160, 0.5);
+        }
+        
+        .status-indicator.running {
+            background-color: var(--warning);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .status-indicator.error {
+            background-color: var(--error);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .output-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .output-close:hover {
+            color: var(--light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .output-content {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #e6e6e6;
+            padding: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .output-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .output-content::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        .output-content::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .output-line {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .output-line::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-alt);
+        }
+        
+        .output-line.error {
+            color: var(--error);
+        }
+        
+        .output-line.error::before {
+            color: var(--error);
+        }
+        
+        .execution-time {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .code-container pre {
+            margin: 0;
+        }
+        
+        .pseudo-run-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(6, 214, 160, 0.2);
+            color: var(--accent-alt);
+            border: 1px solid rgba(6, 214, 160, 0.3);
+            padding: 8px 16px;
+            border-radius: var(--border-radius-small);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .pseudo-run-button:hover {
+            background: rgba(6, 214, 160, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .pseudo-output {
+            background: #0d1117;
+            border-radius: var(--border-radius-small);
+            padding: 0;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .pseudo-output.show {
+            display: block;
+            max-height: 400px;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .pseudo-output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.7);
+        }
+        
+        .pseudo-output-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-alt);
+            font-weight: 600;
+        }
+        
+        .pseudo-output-content {
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e6e6e6;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .pseudo-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .pseudo-close:hover {
+            color: var(--light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .pseudocode-divider {
+            text-align: center;
+            color: var(--accent);
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .pseudocode-title {
+            color: var(--accent-alt);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .tab-container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 1.2rem 2rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            color: var(--light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 3rem;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .tab-content-header h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .subtabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--glass-border);
+            overflow-x: auto;
+        }
+        
+        .subtab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .subtab:hover {
+            color: var(--light);
+        }
+        
+        .subtab.active {
+            color: var(--primary);
+        }
+        
+        .subtab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-alt), var(--primary));
+        }
+        
+        .subtab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .subtab-content.active {
+            display: block;
+        }
+        
+        .code-container {
+            background: #1a1b26;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-small);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .code-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--light);
+        }
+        
+        .code-title i {
+            color: var(--primary);
+        }
+        
+        .keyword {
+            color: #ff79c6;
+        }
+        
+        .function {
+            color: #50fa7b;
+        }
+        
+        .string {
+            color: #f1fa8c;
+        }
+        
+        .comment {
+            color: #6272a4;
+        }
+        
+        .number {
+            color: #bd93f9;
+        }
+        
+        .operator {
+            color: #ff79c6;
+        }
+        
+        .members-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .member-card {
+            text-align: center;
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--glass-highlight);
+        }
+        
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 50%;
+        }
+        
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .member-role {
+            color: var(--accent-alt);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .pseudocode-run-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        @media (max-width: 1024px) {
+            .startup-title {
+                font-size: 4rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .members-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .startup-title {
+                font-size: 3rem;
+            }
+            
+            .startup-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .tab-content {
+                padding: 2rem;
+            }
+            
+            .stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .pseudocode-content {
+                font-size: 0.85rem;
+                padding: 1rem;
+            }
+            
+            .member-avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .code-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .run-button, .hide-button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .output-status {
+                justify-content: flex-end;
+                margin-top: 0.5rem;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .startup-title {
+                font-size: 2.5rem;
+            }
+            
+            .startup-logo {
+                font-size: 4rem;
+            }
+            
+            .algo-card, .pseudo-card, .member-card {
+                padding: 1.5rem;
+            }
+            
+            .tab {
+                padding: 1rem 1.2rem;
+            }
+            
+            .code-container, .pseudocode-content {
+                padding: 1.2rem;
+            }
+            
+            .members-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .output-header {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <section class="startup-section" id="startup">
+        <div class="startup-content">
+            <div class="startup-logo">
+                <i class="fas fa-code-branch"></i>
+            </div>
+            <h1 class="startup-title">ALGOTURES</h1>
+            <p class="startup-subtitle">Algorithms & Data Structures with Code Execution</p>
+            <button class="startup-button" id="startup-btn">
+                <i class="fas fa-play-circle"></i>
+                Start Exploring
+            </button>
+        </div>
+    </section>
+    
+    <header id="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-code-branch logo-icon"></i>
+                <span>AlgoTures</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#algorithms" class="active" data-section="algorithms">Algorithms</a></li>
+                    <li><a href="#pseudocode" data-section="pseudocode">Pseudocode</a></li>
+                    <li><a href="#data-structures" data-section="data-structures">Data Structures</a></li>
+                    <li><a href="#members" data-section="members">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="main-content">
+
+        <section id="algorithms" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-brain section-icon"></i>
+                <h2>10 Essential Algorithms</h2>
+            </div>
+             <div class="cards-container">
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-list-ol"></i>
+                        </div>
+                        <div>
+                            <h3>Display Array Elements</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm shows all the values stored inside an array one by one.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3>Find Maximum Value in an Array</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm checks each element in the array to find and display the largest value.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3>Stack Push Operation</h3>
+                            <div class="card-tag">O(1)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm adds a new element to the top of the stack.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-layer-group fa-rotate-180"></i>
+                        </div>
+                        <div>
+                            <h3>Stack Pop Operation</h3>
+                            <div class="card-tag">O(1)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm removes the top element from the stack.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Infix to Postfix Conversion</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm converts an infix expression into postfix format using stack rules.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3>Postfix Expression Evaluation</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm calculates the result of a postfix expression using a stack.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Queue Enqueue Operation</h3>
+                            <div class="card-tag">O(1)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm inserts a new element at the rear of the queue.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-minus-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Queue Dequeue Operation</h3>
+                            <div class="card-tag">O(1)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm removes an element from the front of the queue.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div>
+                            <h3>Inorder Tree Traversal</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm visits the left child, root, then right child of a tree.</p>
+                </div>
+                
+                <div class="algo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div>
+                            <h3>Preorder Tree Traversal</h3>
+                            <div class="card-tag">O(n)</div>
+                        </div>
+                    </div>
+                    <p>This algorithm visits the root first, then the left child, and lastly the right child.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pseudocode" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-list-alt section-icon"></i>
+                <h2>10 Pseudocode with Execution</h2>
+            </div>
+            <div class="cards-container">
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-list-ol"></i>
+                        </div>
+                        <div>
+                            <h3>Display Array</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+FOR each element
+    PRINT element
+END FOR
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(1)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-1">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(1)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3>Find Maximum</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+SET max = first element
+FOR each element
+    IF element > max
+        max = element
+END
+PRINT max
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(2)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-2">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(2)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3> Stack Push</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+ADD element to stack
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(3)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-3">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(3)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-layer-group fa-rotate-180"></i>
+                        </div>
+                        <div>
+                            <h3>Stack Pop</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+REMOVE top element
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(4)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-4">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(4)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Infix to Postfix</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+SCAN expression
+IF operand PRINT
+IF operator PUSH
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(5)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-5">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(5)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3>Postfix Evaluation</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+IF operand PUSH
+IF operator POP two values
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(6)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-6">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(6)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Enqueue</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+ADD element to queue
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(7)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-7">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(7)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-minus-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Dequeue</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+START
+REMOVE element from queue
+END
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(8)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-8">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(8)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div>
+                            <h3>Inorder Traversal</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+LEFT → ROOT → RIGHT
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(9)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-9">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(9)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pseudo-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div>
+                            <h3>Preorder Traversal</h3>
+                        </div>
+                    </div>
+                    <div class="pseudocode-content">
+ROOT → LEFT → RIGHT
+                    </div>
+                    
+                    <div class="pseudocode-run-section">
+                        <button class="pseudo-run-button" onclick="runPseudocode(10)">
+                            <i class="fas fa-play"></i> Run Pseudocode
+                        </button>
+                        <div class="pseudo-output" id="pseudo-output-10">
+                            <div class="pseudo-output-header">
+                                <div class="pseudo-output-title">
+                                    <i class="fas fa-terminal"></i> Output
+                                </div>
+                                <button class="pseudo-close" onclick="hidePseudocodeOutput(10)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="pseudo-output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <section id="data-structures" class="content-section">
+    <div class="section-title">
+        <i class="fas fa-sitemap section-icon"></i>
+        <h2>Python Data Structures</h2>
+    </div>
+    
+    <div class="tab-container">
+        <div class="tabs">
+            <button class="tab active" data-tab="array">Array</button>
+            <button class="tab" data-tab="stacks">Stacks</button>
+            <button class="tab" data-tab="queues">Queues</button>
+            <button class="tab" data-tab="trees">Trees</button>
+        </div>
+        
+        <div id="array" class="tab-content active">
+            <div class="tab-content-header">
+                <h3>Python Arrays</h3>
+            </div>
+            <p>Arrays are collections of items stored at contiguous memory locations. In Python, lists serve as dynamic arrays.</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">
+                        <i class="fab fa-python"></i> array.py
+                    </span>
+                </div>
+                <pre><code>
+<span class="keyword">numbers</span> = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]
+
+<span class="function">print</span>(<span class="string">"Array elements:"</span>)
+<span class="keyword">for</span> n <span class="keyword">in</span> numbers:
+    <span class="function">print</span>(n)
+
+<span class="function">print</span>(<span class="string">"\nAccess by index:"</span>)
+<span class="function">print</span>(<span class="string">"First element:"</span>, numbers[<span class="number">0</span>])  
+<span class="function">print</span>(<span class="string">"Last element:"</span>, numbers[-<span class="number">1</span>]) 
+
+<span class="function">print</span>(<span class="string">"\nTime Complexities:"</span>)
+<span class="function">print</span>(<span class="string">"Access: O(1)"</span>)
+<span class="function">print</span>(<span class="string">"Search: O(n)"</span>)
+<span class="function">print</span>(<span class="string">"Insert/Delete at end: O(1)"</span>)
+<span class="function">print</span>(<span class="string">"Insert/Delete at middle: O(n)"</span>)</code></pre>
+                
+                <div class="code-controls">
+                    <button class="run-button" onclick="runPythonCode(this, 'array-code')">
+                        <i class="fas fa-play"></i> Run Code
+                        <div class="spinner"></div>
+                    </button>
+                    <button class="hide-button" onclick="hideOutput('array-code')">
+                        <i class="fas fa-eye-slash"></i> Hide Output
+                    </button>
+                </div>
+                
+                <div class="output-container" id="output-array-code">
+                    <div class="output-header">
+                        <div class="output-title">
+                            <i class="fas fa-terminal"></i> Output
+                        </div>
+                        <div class="output-status"></div>
+                        <button class="output-close" onclick="hideOutput('array-code')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="output-content">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="stacks" class="tab-content">
+            <div class="tab-content-header">
+                <h3>Stack Implementation</h3>
+            </div>
+            
+            <div class="subtabs">
+                <button class="subtab active" data-subtab="stack-basic">Basic Stack</button>
+                <button class="subtab" data-subtab="stack-class">Stack Class</button>
+            </div>
+            
+            <div id="stack-basic" class="subtab-content active">
+                <p>Using Python list as a stack with append() for push and pop() for pop operations.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> stack_basic.py
+                        </span>
+                    </div>
+                    <pre><code>
+<span class="keyword">stack</span> = []
+
+<span class="function">print</span>(<span class="string">"Pushing 10 and 20 to stack..."</span>)
+stack.<span class="function">append</span>(<span class="number">10</span>)
+stack.<span class="function">append</span>(<span class="number">20</span>)
+<span class="function">print</span>(<span class="string">"Stack after push:"</span>, stack)
+
+<span class="function">print</span>(<span class="string">"\nPopping from stack..."</span>)
+popped = stack.<span class="function">pop</span>()
+<span class="function">print</span>(<span class="string">"Popped:"</span>, popped)
+<span class="function">print</span>(<span class="string">"Stack after pop:"</span>, stack)
+
+<span class="function">print</span>(<span class="string">"\nStack operations:"</span>)
+<span class="function">print</span>(<span class="string">"append() - pushes element onto stack"</span>)
+<span class="function">print</span>(<span class="string">"pop() - removes and returns top element"</span>)
+<span class="function">print</span>(<span class="string">"LIFO - Last In First Out"</span>)</code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'stack-basic-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('stack-basic-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-stack-basic-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('stack-basic-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="stack-class" class="subtab-content">
+                <p>Stack implementation using a class for better encapsulation and additional methods.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> stack_class.py
+                        </span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="function">Stack</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>):
+        <span class="keyword">self</span>.items = []
+    
+    <span class="keyword">def</span> <span class="function">push</span>(<span class="keyword">self</span>, item):
+        <span class="keyword">self</span>.items.append(item)
+        <span class="function">print</span>(<span class="string">f"Pushed {item} to stack"</span>)
+    
+    <span class="keyword">def</span> <span class="function">pop</span>(<span class="keyword">self</span>):
+        <span class="keyword">if</span> <span class="keyword">not</span> <span class="keyword">self</span>.is_empty():
+            item = <span class="keyword">self</span>.items.pop()
+            <span class="function">print</span>(<span class="string">f"Popped {item} from stack"</span>)
+            <span class="keyword">return</span> item
+        <span class="function">print</span>(<span class="string">"Stack is empty!"</span>)
+        <span class="keyword">return</span> <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">peek</span>(<span class="keyword">self</span>):
+        <span class="keyword">if</span> <span class="keyword">not</span> <span class="keyword">self</span>.is_empty():
+            <span class="keyword">return</span> <span class="keyword">self</span>.items[-<span class="number">1</span>]
+        <span class="keyword">return</span> <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">is_empty</span>(<span class="keyword">self</span>):
+        <span class="keyword">return</span> <span class="function">len</span>(<span class="keyword">self</span>.items) == <span class="number">0</span>
+    
+    <span class="keyword">def</span> <span class="function">size</span>(<span class="keyword">self</span>):
+        <span class="keyword">return</span> <span class="function">len</span>(<span class="keyword">self</span>.items)
+
+<span class="function">print</span>(<span class="string">"Creating new stack..."</span>)
+s = <span class="function">Stack</span>()
+s.<span class="function">push</span>(<span class="number">5</span>)
+s.<span class="function">push</span>(<span class="number">10</span>)
+<span class="function">print</span>(<span class="string">"\nStack operations:"</span>)
+<span class="function">print</span>(<span class="string">"Peek:"</span>, s.<span class="function">peek</span>())  
+<span class="function">print</span>(<span class="string">"Pop:"</span>, s.<span class="function">pop</span>())    
+<span class="function">print</span>(<span class="string">"Size:"</span>, s.<span class="function">size</span>())  
+<span class="function">print</span>(<span class="string">"Is empty?"</span>, s.<span class="function">is_empty</span>())  </code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'stack-class-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('stack-class-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-stack-class-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('stack-class-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="queues" class="tab-content">
+            <div class="tab-content-header">
+                <h3>Queue Implementation</h3>
+            </div>
+            <p>Queue is a FIFO (First In First Out) data structure. We can use deque from collections for efficient queue operations.</p>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <span class="code-title">
+                        <i class="fab fa-python"></i> queue.py
+                    </span>
+                </div>
+                <pre><code><span class="keyword">from</span> collections <span class="keyword">import</span> deque
+
+<span class="function">print</span>(<span class="string">"Creating a queue..."</span>)
+<span class="keyword">queue</span> = deque()
+
+<span class="function">print</span>(<span class="string">"Enqueuing 1, 2, and 3..."</span>)
+queue.<span class="function">append</span>(<span class="number">1</span>)
+queue.<span class="function">append</span>(<span class="number">2</span>)
+queue.<span class="function">append</span>(<span class="number">3</span>)
+<span class="function">print</span>(<span class="string">"Queue after enqueue:"</span>, <span class="function">list</span>(queue))
+
+<span class="function">print</span>(<span class="string">"\nDequeuing from front..."</span>)
+dequeued = queue.<span class="function">popleft</span>()
+<span class="function">print</span>(<span class="string">"Dequeued:"</span>, dequeued)
+<span class="function">print</span>(<span class="string">"Queue after dequeue:"</span>, <span class="function">list</span>(queue))
+
+<span class="function">print</span>(<span class="string">"\nQueue operations:"</span>)
+<span class="function">print</span>(<span class="string">"append() - adds element to back of queue"</span>)
+<span class="function">print</span>(<span class="string">"popleft() - removes element from front of queue"</span>)
+<span class="function">print</span>(<span class="string">"FIFO - First In First Out"</span>)</code></pre>
+                
+                <div class="code-controls">
+                    <button class="run-button" onclick="runPythonCode(this, 'queue-code')">
+                        <i class="fas fa-play"></i> Run Code
+                        <div class="spinner"></div>
+                    </button>
+                    <button class="hide-button" onclick="hideOutput('queue-code')">
+                        <i class="fas fa-eye-slash"></i> Hide Output
+                    </button>
+                </div>
+                
+                <div class="output-container" id="output-queue-code">
+                    <div class="output-header">
+                        <div class="output-title">
+                            <i class="fas fa-terminal"></i> Output
+                        </div>
+                        <div class="output-status"></div>
+                        <button class="output-close" onclick="hideOutput('queue-code')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="output-content">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="trees" class="tab-content">
+            <div class="tab-content-header">
+                <h3>Binary Tree Traversals</h3>
+            </div>
+            
+            <div class="subtabs">
+                <button class="subtab active" data-subtab="tree-basic">Binary Tree Node</button>
+                <button class="subtab" data-subtab="tree-inorder">Inorder Traversal</button>
+                <button class="subtab" data-subtab="tree-preorder">Preorder Traversal</button>
+                <button class="subtab" data-subtab="tree-postorder">Postorder Traversal</button>
+            </div>
+            
+            <div id="tree-basic" class="subtab-content active">
+                <p>Binary Tree Node structure and creating a simple binary tree.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> tree_node.py
+                        </span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="function">Node</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, data):
+        <span class="keyword">self</span>.left = <span class="keyword">None</span>
+        <span class="keyword">self</span>.right = <span class="keyword">None</span>
+        <span class="keyword">self</span>.data = data
+
+<span class="comment">       1</span>
+<span class="comment">      / \</span>
+<span class="comment">     2   3</span>
+<span class="comment">    / \</span>
+<span class="comment">   4   5</span>
+
+<span class="function">print</span>(<span class="string">"Creating binary tree..."</span>)
+<span class="keyword">root</span> = <span class="function">Node</span>(<span class="number">1</span>)
+root.left = <span class="function">Node</span>(<span class="number">2</span>)
+root.right = <span class="function">Node</span>(<span class="number">3</span>)
+root.left.left = <span class="function">Node</span>(<span class="number">4</span>)
+root.left.right = <span class="function">Node</span>(<span class="number">5</span>)
+
+<span class="function">print</span>(<span class="string">"Binary Tree created successfully!"</span>)
+<span class="function">print</span>(<span class="string">"Root data:"</span>, root.data)
+<span class="function">print</span>(<span class="string">"Left child data:"</span>, root.left.data)
+<span class="function">print</span>(<span class="string">"Right child data:"</span>, root.right.data)
+<span class="function">print</span>(<span class="string">"Left-left grandchild data:"</span>, root.left.left.data)
+<span class="function">print</span>(<span class="string">"Left-right grandchild data:"</span>, root.left.right.data)</code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'tree-basic-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('tree-basic-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-tree-basic-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('tree-basic-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tree-inorder" class="subtab-content">
+                <p>Inorder traversal visits nodes in Left → Root → Right order. For BST, this gives sorted order.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> inorder_traversal.py
+                        </span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="function">Node</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, data):
+        <span class="keyword">self</span>.left = <span class="keyword">None</span>
+        <span class="keyword">self</span>.right = <span class="keyword">None</span>
+        <span class="keyword">self</span>.data = data
+
+<span class="keyword">def</span> <span class="function">inorder</span>(root):
+    <span class="keyword">if</span> root:
+        <span class="function">inorder</span>(root.left)
+        <span class="function">print</span>(root.data, end=<span class="string">" "</span>)
+        <span class="function">inorder</span>(root.right)
+
+<span class="comment">       1</span>
+<span class="comment">      / \</span>
+<span class="comment">     2   3</span>
+<span class="comment">    / \</span>
+<span class="comment">   4   5</span>
+
+<span class="function">print</span>(<span class="string">"Creating binary tree..."</span>)
+<span class="keyword">root</span> = <span class="function">Node</span>(<span class="number">1</span>)
+root.left = <span class="function">Node</span>(<span class="number">2</span>)
+root.right = <span class="function">Node</span>(<span class="number">3</span>)
+root.left.left = <span class="function">Node</span>(<span class="number">4</span>)
+root.left.right = <span class="function">Node</span>(<span class="number">5</span>)
+
+<span class="function">print</span>(<span class="string">"Inorder Traversal:"</span>)
+<span class="function">inorder</span>(root)
+
+<span class="function">print</span>(<span class="string">"\n\nTraversal order: Left → Root → Right"</span>)</code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'tree-inorder-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('tree-inorder-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-tree-inorder-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('tree-inorder-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tree-preorder" class="subtab-content">
+                <p>Preorder traversal visits nodes in Root → Left → Right order. Useful for creating tree copies.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> preorder_traversal.py
+                        </span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="function">Node</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, data):
+        <span class="keyword">self</span>.left = <span class="keyword">None</span>
+        <span class="keyword">self</span>.right = <span class="keyword">None</span>
+        <span class="keyword">self</span>.data = data
+
+<span class="keyword">def</span> <span class="function">preorder</span>(root):
+    <span class="keyword">if</span> root:
+        <span class="function">print</span>(root.data, end=<span class="string">" "</span>)
+        <span class="function">preorder</span>(root.left)
+        <span class="function">preorder</span>(root.right)
+
+<span class="comment">       1</span>
+<span class="comment">      / \</span>
+<span class="comment">     2   3</span>
+<span class="comment">    / \</span>
+<span class="comment">   4   5</span>
+
+<span class="function">print</span>(<span class="string">"Creating binary tree..."</span>)
+<span class="keyword">root</span> = <span class="function">Node</span>(<span class="number">1</span>)
+root.left = <span class="function">Node</span>(<span class="number">2</span>)
+root.right = <span class="function">Node</span>(<span class="number">3</span>)
+root.left.left = <span class="function">Node</span>(<span class="number">4</span>)
+root.left.right = <span class="function">Node</span>(<span class="number">5</span>)
+
+<span class="function">print</span>(<span class="string">"Preorder Traversal:"</span>)
+<span class="function">preorder</span>(root)
+
+<span class="function">print</span>(<span class="string">"\n\nTraversal order: Root → Left → Right"</span>)</code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'tree-preorder-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('tree-preorder-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-tree-preorder-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('tree-preorder-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tree-postorder" class="subtab-content">
+                <p>Postorder traversal visits nodes in Left → Right → Root order. Useful for deleting trees.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <i class="fab fa-python"></i> postorder_traversal.py
+                        </span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="function">Node</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, data):
+        <span class="keyword">self</span>.left = <span class="keyword">None</span>
+        <span class="keyword">self</span>.right = <span class="keyword">None</span>
+        <span class="keyword">self</span>.data = data
+
+<span class="keyword">def</span> <span class="function">postorder</span>(root):
+    <span class="keyword">if</span> root:
+        <span class="function">postorder</span>(root.left)
+        <span class="function">postorder</span>(root.right)
+        <span class="function">print</span>(root.data, end=<span class="string">" "</span>)
+
+<span class="comment">       1</span>
+<span class="comment">      / \</span>
+<span class="comment">     2   3</span>
+<span class="comment">    / \</span>
+<span class="comment">   4   5</span>
+
+<span class="function">print</span>(<span class="string">"Creating binary tree..."</span>)
+<span class="keyword">root</span> = <span class="function">Node</span>(<span class="number">1</span>)
+root.left = <span class="function">Node</span>(<span class="number">2</span>)
+root.right = <span class="function">Node</span>(<span class="number">3</span>)
+root.left.left = <span class="function">Node</span>(<span class="number">4</span>)
+root.left.right = <span class="function">Node</span>(<span class="number">5</span>)
+
+<span class="function">print</span>(<span class="string">"Postorder Traversal:"</span>)
+<span class="function">postorder</span>(root)
+
+<span class="function">print</span>(<span class="string">"\n\nTraversal order: Left → Right → Root"</span>)</code></pre>
+                    
+                    <div class="code-controls">
+                        <button class="run-button" onclick="runPythonCode(this, 'tree-postorder-code')">
+                            <i class="fas fa-play"></i> Run Code
+                            <div class="spinner"></div>
+                        </button>
+                        <button class="hide-button" onclick="hideOutput('tree-postorder-code')">
+                            <i class="fas fa-eye-slash"></i> Hide Output
+                        </button>
+                    </div>
+                    
+                    <div class="output-container" id="output-tree-postorder-code">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i> Output
+                            </div>
+                            <div class="output-status"></div>
+                            <button class="output-close" onclick="hideOutput('tree-postorder-code')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="output-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="members" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users section-icon"></i>
+                <h2>Our Team Members</h2>
+            </div>
+            
+            <div class="members-container">
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/w2W25cX.jpeg" alt="ABAD, IAN JEROME">
+                    </div>
+                    <h4 class="member-name">ABAD, IAN JEROME</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/py0kayq.jpeg" alt="ALMOITE, MIRACLE">
+                    </div>
+                    <h4 class="member-name">ALMOITE, MIRACLE</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/vsKTlV8.jpeg" alt="ATABAY, JOHN MICHAEL">
+                    </div>
+                    <h4 class="member-name">ATABAY, JOHN MICHAEL</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/brCRcQn.jpeg" alt="BALINO, NEA MAE">
+                    </div>
+                    <h4 class="member-name">BALINO, NEA MAE</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                 <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/2urmTOZ.jpeg" alt="CATABAY, DALE">
+                    </div>
+                    <h4 class="member-name">CATABAY, DALE</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                 <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/ghDGau9.jpeg" alt="ESPINILI, KHURT RUSSEL">
+                    </div>
+                    <h4 class="member-name">ESPINILI, KHURT RUSSEL</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/1u9DlJn.jpeg" alt="ALVARADO, KERVIN">
+                    </div>
+                    <h4 class="member-name">ALVARADO, KERVIN</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+                
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/Ov0LDlA.jpeg" alt="RODRIGO, MARY JOY">
+                    </div>
+                    <h5 class="member-name">RODRIGO, MARY JOY</h5>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/Pu5biBH.jpeg" alt="SAPLAN, RAMRAM">
+                    </div>
+                    <h4 class="member-name">SAPLAN, RAMRAM</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+
+                 <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="https://i.imgur.com/5gHur28.jpeg" alt="OROLAZA, YURI">
+                    </div>
+                    <h4 class="member-name">OROLAZA, YURI</h4>
+                    <div class="member-role">BSIT 2C</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('startup-btn').addEventListener('click', function() {
+            document.getElementById('startup').classList.add('hidden');
+            document.getElementById('main-header').classList.add('active');
+            document.getElementById('algorithms').classList.add('active');
+        });
+
+        document.querySelectorAll('nav a').forEach(element => {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const sectionId = this.getAttribute('data-section') || 
+                                 this.getAttribute('href').substring(1);
+                
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(sectionId).classList.add('active');
+                
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.subtab').forEach(subtab => {
+            subtab.addEventListener('click', () => {
+                const parent = subtab.closest('.tab-content');
+                const subtabId = subtab.getAttribute('data-subtab');
+                
+                parent.querySelectorAll('.subtab').forEach(s => s.classList.remove('active'));
+                parent.querySelectorAll('.subtab-content').forEach(c => c.classList.remove('active'));
+                
+                subtab.classList.add('active');
+                
+                document.getElementById(subtabId).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.algo-card, .pseudo-card, .member-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        function runPythonCode(button, codeId) {
+            const outputContainer = document.getElementById(`output-${codeId}`);
+            const outputContent = outputContainer.querySelector('.output-content');
+            const outputStatus = outputContainer.querySelector('.output-status');
+            const spinner = button.querySelector('.spinner');
+            const hideButton = outputContainer.parentElement.querySelector('.hide-button');
+            
+            outputContent.innerHTML = '';
+            outputStatus.innerHTML = '';
+            
+            button.classList.remove('success', 'error');
+            button.classList.add('running');
+            spinner.style.display = 'block';
+            button.disabled = true;
+            
+            outputContainer.classList.add('show');
+            if (hideButton) {
+                hideButton.classList.add('show');
+            }
+            
+            setTimeout(() => {
+                let result = '';
+                let status = 'success';
+                
+                try {
+                    switch(codeId) {
+                        case 'array-code':
+                            result = `Array elements:
+10
+20
+30
+
+Access by index:
+First element: 10
+Last element: 30
+
+Time Complexities:
+Access: O(1)
+Search: O(n)
+Insert/Delete at end: O(1)
+Insert/Delete at middle: O(n)`;
+                            break;
+                            
+                        case 'stack-basic-code':
+                            result = `Pushing 10 and 20 to stack...
+Stack after push: [10, 20]
+
+Popping from stack...
+Popped: 20
+Stack after pop: [10]
+
+Stack operations:
+append() - pushes element onto stack
+pop() - removes and returns top element
+LIFO - Last In First Out`;
+                            break;
+                            
+                        case 'stack-class-code':
+                            result = `Creating new stack...
+Pushed 5 to stack
+Pushed 10 to stack
+
+Stack operations:
+Peek: 10
+Popped 10 from stack
+Pop: 10
+Size: 1
+Is empty? False`;
+                            break;
+                            
+                        case 'queue-code':
+                            result = `Creating a queue...
+Enqueuing 1, 2, and 3...
+Queue after enqueue: [1, 2, 3]
+
+Dequeuing from front...
+Dequeued: 1
+Queue after dequeue: [2, 3]
+
+Queue operations:
+append() - adds element to back of queue
+popleft() - removes element from front of queue
+FIFO - First In First Out`;
+                            break;
+                            
+                        case 'tree-basic-code':
+                            result = `Creating binary tree...
+Binary Tree created successfully!
+Root data: 1
+Left child data: 2
+Right child data: 3
+Left-left grandchild data: 4
+Left-right grandchild data: 5`;
+                            break;
+                            
+                        case 'tree-inorder-code':
+                            result = `Creating binary tree...
+Inorder Traversal:
+4 2 5 1 3 
+
+Traversal order: Left → Root → Right`;
+                            break;
+                            
+                        case 'tree-preorder-code':
+                            result = `Creating binary tree...
+Preorder Traversal:
+1 2 4 5 3 
+
+Traversal order: Root → Left → Right`;
+                            break;
+                            
+                        case 'tree-postorder-code':
+                            result = `Creating binary tree...
+Postorder Traversal:
+4 5 2 3 1 
+
+Traversal order: Left → Right → Root`;
+                            break;
+                            
+                        default:
+                            result = "Code executed successfully!\nOutput would appear here in a real Python environment.";
+                    }
+                    
+                    button.classList.remove('running');
+                    button.classList.add('success');
+                    
+                    const lines = result.split('\n');
+                    lines.forEach(line => {
+                        const lineDiv = document.createElement('div');
+                        lineDiv.className = 'output-line';
+                        
+                        if (line.includes('Step') || line.includes('->') || line.includes('Scan')) {
+                            lineDiv.style.paddingLeft = '1.5rem';
+                        }
+                        
+                        if (line.includes('Result:') || line.includes('Maximum:') || line.includes('Output:')) {
+                            lineDiv.style.color = 'var(--accent-alt)';
+                            lineDiv.style.fontWeight = '600';
+                        }
+                        
+                        lineDiv.textContent = line;
+                        outputContent.appendChild(lineDiv);
+                    });
+                    
+                    const timeDiv = document.createElement('div');
+                    timeDiv.className = 'execution-time';
+                    timeDiv.textContent = `Execution completed in ${(Math.random() * 100 + 50).toFixed(0)}ms`;
+                    outputContent.appendChild(timeDiv);
+                    
+                } catch (error) {
+                    status = 'error';
+                    button.classList.remove('running');
+                    button.classList.add('error');
+                    
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'output-line error';
+                    errorDiv.textContent = `Error: ${error.message}`;
+                    outputContent.appendChild(errorDiv);
+                }
+                
+                spinner.style.display = 'none';
+                button.disabled = false;
+                
+                const statusDiv = document.createElement('div');
+                statusDiv.className = `status-indicator ${status}`;
+                outputStatus.appendChild(statusDiv);
+                
+            }, 1000 + Math.random() * 500);
+        }
+        
+        function hideOutput(codeId) {
+            const outputContainer = document.getElementById(`output-${codeId}`);
+            const hideButton = outputContainer.parentElement.querySelector('.hide-button');
+            
+            outputContainer.classList.remove('show');
+            if (hideButton) {
+                hideButton.classList.remove('show');
+            }
+            
+            const statusIndicator = outputContainer.querySelector('.status-indicator');
+            if (statusIndicator) {
+                statusIndicator.remove();
+            }
+        }
+        
+        function runPseudocode(algoId) {
+            const outputContainer = document.getElementById(`pseudo-output-${algoId}`);
+            const outputContent = outputContainer.querySelector('.pseudo-output-content');
+            
+            outputContent.innerHTML = '';
+            
+            let result = '';
+            
+            switch(algoId) {
+                case 1: 
+                    result = `Executing Display Array algorithm...
+Step 1: Start
+Step 2: Initialize array = [5, 3, 8, 1, 9]
+Step 3: Loop through array elements
+  -> Print 5
+  -> Print 3
+  -> Print 8
+  -> Print 1
+  -> Print 9
+Step 4: End
+Algorithm completed successfully!`;
+                    break;
+                    
+                case 2: 
+                    result = `Executing Find Maximum algorithm...
+Step 1: Start
+Step 2: Initialize array = [5, 3, 8, 1, 9]
+Step 3: Set max = 5 (first element)
+Step 4: Check element 3: 3 < 5, max remains 5
+Step 5: Check element 8: 8 > 5, update max = 8
+Step 6: Check element 1: 1 < 8, max remains 8
+Step 7: Check element 9: 9 > 8, update max = 9
+Step 8: Print maximum value: 9
+Step 9: End
+Maximum value found: 9`;
+                    break;
+                    
+                case 3: 
+                    result = `Executing Stack Push algorithm...
+Step 1: Start
+Step 2: Initialize stack = []
+Step 3: Push element 10 to stack
+Step 4: Stack now contains: [10]
+Step 5: Push element 20 to stack
+Step 6: Stack now contains: [10, 20]
+Step 7: End
+Push operation completed!`;
+                    break;
+                    
+                case 4: 
+                    result = `Executing Stack Pop algorithm...
+Step 1: Start
+Step 2: Initialize stack = [10, 20, 30]
+Step 3: Check if stack is empty: No
+Step 4: Remove top element: 30
+Step 5: Stack now contains: [10, 20]
+Step 6: End
+Pop operation completed!`;
+                    break;
+                    
+                case 5: 
+                    result = `Executing Infix to Postfix algorithm...
+Step 1: Start
+Step 2: Input expression: A+B*C
+Step 3: Initialize stack and output
+Step 4: Scan 'A': operand -> output: A
+Step 5: Scan '+': operator -> push to stack
+Step 6: Scan 'B': operand -> output: A B
+Step 7: Scan '*': operator -> push to stack
+Step 8: Scan 'C': operand -> output: A B C
+Step 9: End of expression, pop all operators
+Step 10: Final postfix: A B C * +
+Algorithm completed!`;
+                    break;
+                    
+                case 6: 
+                    result = `Executing Postfix Evaluation algorithm...
+Step 1: Start
+Step 2: Input expression: 5 3 8 * +
+Step 3: Initialize stack
+Step 4: Scan '5': operand -> push 5
+Step 5: Scan '3': operand -> push 3
+Step 6: Scan '8': operand -> push 8
+Step 7: Scan '*': operator -> pop 8 and 3, calculate 3*8=24, push 24
+Step 8: Scan '+': operator -> pop 24 and 5, calculate 5+24=29, push 29
+Step 9: End of expression, result = 29
+Step 10: End
+Result: 29`;
+                    break;
+                    
+                case 7: 
+                    result = `Executing Enqueue algorithm...
+Step 1: Start
+Step 2: Initialize queue = []
+Step 3: Enqueue element 10
+Step 4: Queue now: [10]
+Step 5: Enqueue element 20
+Step 6: Queue now: [10, 20]
+Step 7: Enqueue element 30
+Step 8: Queue now: [10, 20, 30]
+Step 9: End
+Enqueue operation completed!`;
+                    break;
+                    
+                case 8: 
+                    result = `Executing Dequeue algorithm...
+Step 1: Start
+Step 2: Initialize queue = [10, 20, 30]
+Step 3: Check if queue is empty: No
+Step 4: Remove front element: 10
+Step 5: Queue now: [20, 30]
+Step 6: End
+Dequeue operation completed!`;
+                    break;
+                    
+                case 9: 
+                    result = `Executing Inorder Traversal algorithm...
+Step 1: Start
+Step 2: Visit left subtree
+Step 3: Visit root node
+Step 4: Visit right subtree
+Step 5: End
+Traversal order: Left → Root → Right
+Example: For tree [1,2,3,4,5], output: 4 2 5 1 3`;
+                    break;
+                    
+                case 10: 
+                    result = `Executing Preorder Traversal algorithm...
+Step 1: Start
+Step 2: Visit root node
+Step 3: Visit left subtree
+Step 4: Visit right subtree
+Step 5: End
+Traversal order: Root → Left → Right
+Example: For tree [1,2,3,4,5], output: 1 2 4 5 3`;
+                    break;
+                    
+                default:
+                    result = "Algorithm executed successfully!\nThe output would show the step-by-step execution of the algorithm.";
+            }
+            
+            const lines = result.split('\n');
+            lines.forEach(line => {
+                const lineDiv = document.createElement('div');
+                lineDiv.style.padding = '2px 0';
+                
+                if (line.includes('Step') || line.includes('->') || line.includes('Scan')) {
+                    lineDiv.style.paddingLeft = '1.5rem';
+                }
+                
+                if (line.includes('Result:') || line.includes('Maximum:') || line.includes('completed')) {
+                    lineDiv.style.color = 'var(--accent-alt)';
+                    lineDiv.style.fontWeight = '600';
+                }
+                
+                lineDiv.textContent = line;
+                outputContent.appendChild(lineDiv);
+            });
+            
+            outputContainer.classList.add('show');
+        }
+        
+        function hidePseudocodeOutput(algoId) {
+            const outputContainer = document.getElementById(`pseudo-output-${algoId}`);
+            outputContainer.classList.remove('show');
+        }
+        
+        document.querySelectorAll('.output-container').forEach(container => {
+            const hideButton = container.parentElement.querySelector('.hide-button');
+            if (hideButton) {
+                container.addEventListener('animationstart', function() {
+                    if (this.classList.contains('show')) {
+                        hideButton.classList.add('show');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
